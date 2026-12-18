@@ -17,7 +17,8 @@ select max(montant_total) as max from commandes;
 select c.nom,c.prenom,count(cd.client_id) as nombre_de_commandes from clients as c
 inner join commandes as cd ON cd.client_id = c.id
 group by c.id,c.nom,c.prenom
-having count(cd.client_id) >= 2;
+having count(cd.client_id) >= 2
+ORDER BY count(cd.client_id) DESC;
 -- 8a. Insérer une commande de 120 MAD pour un client existant.
 INSERT INTO commandes(commande_date,montant_total,client_id) VALUES("2020-07-02",120,4);
 -- 8b. Modifier le montant de cette commande à 150 MAD.
